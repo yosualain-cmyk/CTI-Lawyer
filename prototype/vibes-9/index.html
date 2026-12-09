@@ -79,7 +79,7 @@ a:hover .roll>span+span,a:focus-visible .roll>span+span{transform:translateY(0)}
 .hin{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:96px var(--gx) 36px;will-change:filter,opacity,transform}
 .rule{height:1px;background:rgba(244,243,234,.16);margin-bottom:36px;transform-origin:left;transform:scaleX(0);animation:draw 1.6s var(--ease) .5s forwards}
 @keyframes draw{to{transform:scaleX(1)}}
-.hrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start;margin-bottom:clamp(72px,12vh,144px)}
+.hrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start;margin-bottom:calc(clamp(72px,12vh,144px) + 54px)}
 h1{grid-column:1/7;margin:0;font-weight:500;font-size:var(--h1);line-height:1.2;color:#f4f4f4;text-wrap:balance}
 .hside{grid-column:8/13;display:flex;flex-direction:column;gap:18px}
 .hside p{margin:0;color:#d4d4d4;font-size:var(--t);max-width:464px}
