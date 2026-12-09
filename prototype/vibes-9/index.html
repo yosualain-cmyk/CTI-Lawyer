@@ -14,7 +14,7 @@
    PICTURE: full-bleed workplace photo hero, then two equal photo cards, one per practice
    COLOUR and TYPE: navy #0a1e38, ink #062638, light blue #719fd8, white, grey #f4f4f4; Mulish 300/500, Inter for pills
    LAYOUT: 1728 artboard scaled fluidly; hero, navy statement, two cards, logo strip, footer */
-:root{--navy:#0a1e38;--ink:#062638;--sky:#719fd8;--paper:#f4f4f4;--white:#fff;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light}
+:root{--navy:#0a1e38;--ink:#062638;--sky:#719fd8;--paper:#f4f4f4;--white:#fff;--ease:cubic-bezier(.22,1,.36,1);--ease2:cubic-bezier(.33,1,.68,1);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 html.lenis,html.lenis body{height:auto}
@@ -43,14 +43,14 @@ img{display:block}
 .ctas{display:flex;flex:none;gap:calc(20px - 12px*var(--p))}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,#fff calc(var(--p,0)*100%),var(--ink));color:color-mix(in srgb,var(--ink) calc(var(--p,0)*100%),#fff);font-size:14px;line-height:1.5;white-space:nowrap;overflow:hidden;position:relative;transition:filter .3s var(--ease)}
 .btn:hover{filter:brightness(calc(1.25 - .32*var(--p,0)))}
-.btn .ar{width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M7.875 11.375L12.25 7L7.875 2.625M12.25 7H1.75' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M7.875 11.375L12.25 7L7.875 2.625M12.25 7H1.75' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .45s var(--ease)}
-.btn:hover .ar{transform:translateX(3px)}
+.ar{display:inline-block;flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M7.875 11.375L12.25 7L7.875 2.625M12.25 7H1.75' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M7.875 11.375L12.25 7L7.875 2.625M12.25 7H1.75' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .45s var(--ease)}
+a:hover>.ar,.btn:hover .ar{transform:translateX(3px)}
 .btn img{width:14px;height:14px;transition:transform .45s var(--ease)}
 .btn:hover img{transform:translateX(3px)}
 .burger{display:none;pointer-events:auto;background:none;border:0;color:#fff;width:44px;height:44px}
 
 /* rolling label (Framer text roll on hover) */
-.roll{display:inline-grid;overflow:hidden;height:20px;line-height:20px}
+.roll{display:inline-grid;white-space:nowrap;overflow:hidden;height:20px;line-height:20px}
 .roll>span{grid-area:1/1;transition:transform .55s var(--ease)}
 .roll>span+span{transform:translateY(110%)}
 a:hover .roll>span:first-child,a:focus-visible .roll>span:first-child{transform:translateY(-110%)}
@@ -61,7 +61,7 @@ a:hover .roll>span+span,a:focus-visible .roll>span+span{transform:translateY(0)}
 .frame{position:absolute;inset:0;overflow:hidden;will-change:transform}
 .photo{position:absolute;inset:-4% 0 0;background:url(assets/hero.jpg) center 30%/cover;transform:scale(1.12);animation:settle 2.4s var(--ease) .1s forwards;will-change:transform}
 @keyframes settle{to{transform:scale(1)}}
-.shade{position:absolute;inset:0;background:rgba(26,26,23,.48)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,56,.22),rgba(10,30,56,.3))}
 .fade{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(180deg,rgba(26,26,23,0),rgba(26,26,23,.64))}
 .hin{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:96px 32px 32px;will-change:filter,opacity,transform}
 .rule{height:1px;background:rgba(244,243,234,.16);margin-bottom:32px;transform-origin:left;transform:scaleX(0);animation:draw 1.6s var(--ease) .5s forwards}
@@ -77,8 +77,7 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,3.2vw,54px);line-height:1.2;col
 .av img{width:44px;height:28px;border-radius:32px;object-fit:cover;background:#eaeaea;border:1px solid rgba(26,26,23,.08)}
 .av i{position:absolute;left:34px;top:18px;width:10px;height:10px;border-radius:10px;border:.5px solid #f4f3ea}
 .hfoot{position:absolute;left:32px;right:32px;bottom:32px;display:flex;justify-content:space-between;align-items:flex-end}
-.hfoot img{width:98px;height:auto;opacity:.9}
-.hfoot span{font-size:12px;color:rgba(244,243,234,.55);letter-spacing:.02em}
+.hfoot span{font-size:13px;color:rgba(244,243,234,.8);letter-spacing:.02em}
 
 /* intro blur-in (hero) */
 .in{opacity:0;filter:blur(12px);transform:translateY(18px);animation:blurin 1.3s var(--ease) forwards;animation-delay:var(--d,0s)}
@@ -90,8 +89,8 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,3.2vw,54px);line-height:1.2;col
 .eyebrow{display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:32px;color:var(--sky);font-size:16px}
 .eyebrow img{width:33px;height:12.5px}
 .words{position:relative;max-width:656px;margin:0 auto;font-weight:500;font-size:clamp(24px,1.9vw,32px);line-height:1.2;color:#fafafa}
-.words span{color:#33435a;transition:color .35s linear}
-.words span.on{color:#fafafa}
+.words span{color:var(--off,#33435a);transition:color .35s linear}
+.words span.on{color:var(--on,#fafafa)}
 
 /* ---------- practice cards ---------- */
 .cards{position:relative;z-index:1;background:var(--paper);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;padding:32px}
@@ -108,26 +107,104 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,3.2vw,54px);line-height:1.2;col
 .card:hover .go b,.go:focus-visible b{max-width:180px;opacity:1}
 .go img{width:22px;height:19px;transition:transform .5s var(--ease)}
 .card:hover .go{background:rgba(10,30,56,.55)}
+@media(hover:none){.go b{max-width:180px;opacity:1}}
 .svc{list-style:none;margin:0;padding:0}
-.svc li{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:.5px solid rgba(244,244,244,.2);font-weight:500;font-size:14px;line-height:1;color:rgba(244,244,244,.86);background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,0)) 0 0/0% 100% no-repeat;opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease),padding .4s var(--ease),background .4s;transition-delay:calc(var(--i)*70ms + .3s)}
+.svc li{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;padding:10px;border-bottom:.5px solid rgba(244,244,244,.2);font-weight:500;font-size:14px;line-height:1;color:rgba(244,244,244,.86);opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease),color .45s var(--ease2);transition-delay:calc(var(--i)*70ms + .3s),calc(var(--i)*70ms + .3s),calc(var(--i)*70ms + .3s),0s}
 .card.seen .svc li{opacity:1;transform:none;filter:none}
-.svc li:hover{translate:6px 0;background-size:100% 100%;color:#fff}
-.svc li:hover .ic{transform:scale(1.1)}
-.card.done .svc li{transition:translate .35s var(--ease),background-size .35s var(--ease),color .35s var(--ease);transition-delay:0s}
-.ic{transition:transform .35s var(--ease);position:relative;flex:none;width:22px;height:22px;background:#fbfbfb;border:.5px solid #ebebeb;box-shadow:0 1px 1px rgba(0,0,0,.03);display:grid;place-items:center}
+.svc li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(255,255,255,0));transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease2)}
+.svc li:hover::before,.svc li:focus-within::before{transform:scaleX(1);transform-origin:left}
+.svc li:hover{color:#fff}
+.svc .t{display:block;transition:translate .45s var(--ease2)}
+.svc .ic{transition:translate .45s var(--ease2),background-color .45s var(--ease2),border-color .45s var(--ease2)}
+.svc li:hover .t,.svc li:hover .ic{translate:6px 0}
+.svc li:hover .ic{background:var(--sky);border-color:var(--sky)}
+.ic{position:relative;flex:none;width:22px;height:22px;background:#fbfbfb;border:.5px solid #ebebeb;box-shadow:0 1px 1px rgba(0,0,0,.03);display:grid;place-items:center}
+.ic img{transition:filter .45s var(--ease2)}
+.svc li:hover .ic img{filter:brightness(0) invert(1)}
 .ic>span{position:relative;display:block}
 .ic span span{position:absolute}
 .ic span span img{width:100%;height:100%}
 
-/* ---------- trust strip ---------- */
-.trust{position:relative;z-index:1;background:var(--paper);padding:80px 40px;display:flex;flex-direction:column;align-items:center;gap:40px}
-.trust hr{width:min(1328px,100%);border:0;height:1px;background:linear-gradient(90deg,transparent,#c9ccd2 20%,#c9ccd2 80%,transparent);margin:0}
-.trust p{margin:0;width:216px;text-align:center;font-weight:400;font-size:14px;color:#3d4656}
-.marq{position:relative;width:min(601px,100%);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
-.track{display:flex;gap:45px;width:max-content;animation:marq 18s linear infinite}
-.track img{width:117px;height:24px;object-fit:contain;flex:none}
-@keyframes marq{to{transform:translateX(calc(-50% - 22.5px))}}
-.marq:hover .track{animation-play-state:paused}
+
+/* ---------- strip: type ticker (speeds up with scroll) ---------- */
+main>section:not(.hero){position:relative;z-index:1}
+.wrap{max-width:1648px;margin:0 auto;padding:0 32px}
+.eb{display:flex;align-items:center;gap:10px;font-size:14px;color:#4a5a73}
+.eb::before{content:"";width:8px;height:8px;background:var(--sky);flex:none}
+.strip{background:#fff;padding:clamp(56px,7vw,112px) 0 clamp(36px,4vw,64px);overflow:hidden;border-bottom:1px solid #e1e5eb}
+.tickwrap{overflow:hidden}
+.tick{display:flex;width:max-content;will-change:transform;font-weight:300;font-size:clamp(52px,9.4vw,170px);line-height:1.1;letter-spacing:-.025em;white-space:nowrap;color:var(--navy)}
+.tick span{display:flex;align-items:center;gap:.3em;padding-right:.3em}
+.tick span:nth-child(2n){color:var(--sky)}
+.tick i{width:.1em;height:.1em;background:currentColor;opacity:.45;flex:none}
+.neca{margin:clamp(28px,3.5vw,52px) 0 0;display:flex;justify-content:center}
+
+/* ---------- about ---------- */
+.about{background:var(--paper);padding:clamp(80px,10vw,160px) 0 clamp(56px,6vw,96px)}
+.ag{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:clamp(28px,3.5vw,52px)}
+.ag .eb{grid-column:1/4;padding-top:16px}
+.ag h2{grid-column:4/13;margin:0;font-weight:500;font-size:clamp(34px,4.6vw,80px);line-height:1.06;letter-spacing:-.02em;max-width:none;text-align:left}
+.ag .body{grid-column:4/13;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,64px);font-size:clamp(16px,1.15vw,19px);line-height:1.6;color:#3d4656}
+.ag .body p{margin:0}
+.acts{grid-column:4/13;display:flex;gap:12px;flex-wrap:wrap}
+.btn.solid{background:var(--navy);color:#fff}
+.btn.line{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.btn.line:hover{filter:none;background:var(--navy);color:#fff}
+
+/* ---------- practice leads ---------- */
+.people{background:var(--paper);padding:0 0 clamp(80px,10vw,150px)}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.lead{border-top:1px solid #cdd4de;padding-top:28px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px clamp(20px,2.4vw,40px);align-items:end}
+.pic{position:relative;isolation:isolate;aspect-ratio:1/1.1;overflow:hidden;background:#d4e0f1}
+.lead.emp .pic{background:var(--navy)}
+.pic img{position:absolute;inset:-7% 0;width:100%;height:114%;object-fit:cover;object-position:50% 18%;will-change:translate;transition:scale 1.2s var(--ease)}
+.lead:hover .pic img{scale:1.05}
+.lead.con .pic img{mix-blend-mode:multiply}
+.lead.emp .pic img{mix-blend-mode:lighten}
+.tag{display:inline-block;padding:4px 10px;font-size:13px;font-weight:500;background:var(--navy);color:#fff}
+.lead.emp .tag{background:var(--sky);color:var(--navy)}
+.lead h3{margin:18px 0 4px;font-weight:500;font-size:clamp(28px,2.6vw,44px);line-height:1.1;letter-spacing:-.01em}
+.lead .role{margin:0 0 14px;color:#4a5a73;font-size:15px}
+.lead .desc{margin:0 0 26px;color:#3d4656}
+.lnk{display:inline-flex;align-items:center;gap:10px;font-weight:500;font-size:15px;padding-bottom:5px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.lnk .roll{height:22px;line-height:22px}
+
+/* ---------- free tools + call ---------- */
+.tools{background:#fff;padding:clamp(80px,10vw,150px) 0}
+.tg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,96px);align-items:start}
+.tools h2{margin:20px 0 clamp(32px,4vw,56px);font-weight:500;font-size:clamp(32px,3.8vw,64px);line-height:1.06;letter-spacing:-.02em;max-width:15ch}
+.tl{list-style:none;margin:0;padding:0;border-top:1px solid #cdd4de}
+.tl a{position:relative;isolation:isolate;display:grid;grid-template-columns:44px minmax(0,1fr) 22px;align-items:center;gap:16px;padding:clamp(20px,2.2vw,32px) 14px;border-bottom:1px solid #cdd4de;overflow:hidden;transition:color .5s var(--ease2)}
+.tl a::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease2)}
+.tl a:hover::before,.tl a:focus-visible::before{transform:scaleY(1)}
+.tl a:hover,.tl a:focus-visible{color:#fff}
+.tl .n{font-size:14px;color:#6b778a;transition:color .5s var(--ease2)}
+.tl a:hover .n{color:var(--sky)}
+.tl b{display:block;font-weight:500;font-size:clamp(20px,1.9vw,30px);line-height:1.15}
+.tl small{display:block;margin-top:6px;font-size:15px;color:#5a667a;transition:color .5s var(--ease2)}
+.tl a:hover small{color:#c9d5e8}
+.tl .ar{width:22px;height:22px;transition:transform .5s var(--ease2)}
+.tl a:hover .ar{transform:translateX(6px)}
+.call{position:sticky;top:110px;background:var(--navy);color:#fff;padding:clamp(28px,3vw,48px);display:flex;flex-direction:column;gap:28px}
+.call .k{color:var(--sky);font-size:15px}
+.call .ph{display:block;font-weight:300;font-size:clamp(34px,3.4vw,58px);line-height:1.15;letter-spacing:-.02em}
+.call .ph .roll{height:1.15em;line-height:1.15em}
+.c2{display:flex;flex-direction:column;gap:12px}
+.call .btn{background:#fff;color:var(--navy);justify-content:space-between;padding:16px 20px;font-size:15px}
+.call .btn.alt{background:var(--sky)}
+.call .btn:hover{filter:brightness(.94)}
+.call .off{margin:0;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#a9b8cf}
+@media(max-width:1100px){
+ .pg{grid-template-columns:minmax(0,1fr)}
+ .tg{grid-template-columns:minmax(0,1fr)}
+ .call{position:static}
+}
+@media(max-width:800px){
+ .ag .eb,.ag h2,.ag .body,.acts{grid-column:1/-1}
+ .ag .body{grid-template-columns:minmax(0,1fr)}
+ .wrap{padding:0 20px}
+ .lead{grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:start}
+}
 
 /* ---------- footer ---------- */
 .foot{background:var(--navy);color:#fff;padding:40px}
@@ -190,7 +267,7 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,3.2vw,54px);line-height:1.2;col
  .cols,.fbot,.cols ul,.fbot span{font-size:16px}
  .cols{grid-template-columns:minmax(0,1fr)}
  .svc li{font-size:13px;line-height:1.3}
- .trust{padding:56px 20px}
+ 
 }
 .mnav{position:fixed;inset:0;z-index:40;background:rgba(10,30,56,.96);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:32px;font-size:28px;color:#fff;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .mnav.open{opacity:1;visibility:visible}
@@ -199,7 +276,7 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,3.2vw,54px);line-height:1.2;col
  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
  .in,[data-r],.svc li{opacity:1;filter:none;transform:none}
  .photo,.card .bg{transform:none}
- .words span{color:#fafafa}
+ .words span{color:var(--on,#fafafa)}
 }
 </style>
 </head>
@@ -213,7 +290,7 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,3.2vw,54px);line-height:1.2;col
     <span class="letters"><img src="assets/logo-c.svg" alt=""><img src="assets/logo-t.svg" alt=""><img src="assets/logo-i.svg" alt=""></span>
    </a>
    <nav class="nav" aria-label="Main">
-    <a href="#construction">Construction Law</a><a href="#employment">Employment Law</a><a href="#about">About</a><a href="#people">Our People</a><a href="#insights">Insights</a>
+    <a href="#construction">Construction Law</a><a href="#employment">Employment Law</a><a href="#about">About</a><a href="#people">Our People</a><a href="#tools">Insights</a>
    </nav>
   </div>
   <div class="ctas">
@@ -224,7 +301,7 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,3.2vw,54px);line-height:1.2;col
  </div>
 </header>
 <div class="mnav" id="mnav">
- <a href="#construction">Construction Law</a><a href="#employment">Employment Law</a><a href="#about">About</a><a href="#people">Our People</a><a href="#insights">Insights</a>
+ <a href="#construction">Construction Law</a><a href="#employment">Employment Law</a><a href="#about">About</a><a href="#people">Our People</a><a href="#tools">Insights</a>
  <a class="btn" href="#construction">Construction Enquiry <img src="assets/arrow.svg" alt=""></a>
  <a class="btn" href="#employment">Employment Enquiry <img src="assets/arrow.svg" alt=""></a>
 </div>
@@ -247,37 +324,101 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,3.2vw,54px);line-height:1.2;col
      </div>
     </div>
    </div>
-   <div class="hfoot in" style="--d:1.1s"><img src="assets/neca-grey.webp" alt="NECA"><span>Scroll</span></div>
+   <div class="hfoot in" style="--d:1.1s"><span>NECA Member</span><span>Scroll</span></div>
   </div>
  </section>
 
- <section class="stmt" id="about">
+ <section class="stmt" id="practices">
   <img class="crane" id="crane" src="assets/illustration.webp" alt="">
   <div class="eyebrow" data-r><img src="assets/eyebrow-lines.svg" alt="">Our practices</div>
-  <p class="words" id="words">Two practices, one firm. Construction Law for builders, subcontractors and suppliers. Employment Law for employers. Both handled in plain English, by lawyers who know the work.</p>
+  <p class="words" style="--off:#33435a">Two practices, one firm. Construction Law for builders, subcontractors and suppliers. Employment Law for employers. Both handled in plain English, by lawyers who know the work.</p>
  </section>
 
  <section class="cards" aria-label="Practices">
   <a class="card" id="construction" href="#construction">
-   <div class="bg" style="background-image:url(assets/construction.jpg)"></div>
+   <div class="bg" data-par=".07" style="background-image:url(assets/construction.jpg)"></div>
    <div class="ctop"><h2>Construction Law</h2><span class="go"><b>View practice</b><img src="assets/arrow-circle.svg" alt=""></span></div>
    <ul class="svc" id="svcC"></ul>
   </a>
   <a class="card" id="employment" href="#employment">
-   <div class="bg" style="background-image:url(assets/employment.jpg)"></div>
+   <div class="bg" data-par=".12" style="background-image:url(assets/employment.jpg)"></div>
    <div class="ctop"><h2>Employment Law</h2><span class="go"><b>View practice</b><img src="assets/arrow-circle.svg" alt=""></span></div>
    <ul class="svc" id="svcE"></ul>
   </a>
  </section>
 
- <section class="trust" id="insights">
-  <hr data-r>
-  <p data-r style="--d:.1s">Trusted by scale-ups and Fortune 500 companies</p>
-  <div class="marq" data-r style="--d:.2s"><div class="track" id="track"></div></div>
+
+ <section class="strip" aria-label="Practices">
+  <div class="tickwrap" aria-hidden="true"><div class="tick" id="tick"></div></div>
+  <p class="neca" data-r><span class="eb">NECA Member</span></p>
  </section>
+
+ <section class="about" id="about">
+  <div class="wrap ag">
+   <div class="eb" data-r>About CTI Lawyers</div>
+   <h2 class="words" style="--off:#c5ccd8;--on:var(--navy)">One firm with two specialist practices</h2>
+   <div class="body" data-r style="--d:.1s">
+    <p>CTI Lawyers has two practices under one roof. Construction Law is led by Frank Brown. Employment Law is led by Lisa Carey.</p>
+    <p>We work with builders, subcontractors, suppliers and employers from offices in Chullora NSW and Salisbury QLD, with national coverage.</p>
+   </div>
+   <div class="acts" data-r style="--d:.2s">
+    <a class="btn solid" href="#about"><span class="roll"><span>About Us</span><span>About Us</span></span><span class="ar"></span></a>
+    <a class="btn line" href="#people"><span class="roll"><span>Our People</span><span>Our People</span></span><span class="ar"></span></a>
+   </div>
+  </div>
+ </section>
+
+ <section class="people" id="people" aria-label="Practice leads">
+  <div class="wrap pg">
+   <article class="lead con" data-r>
+    <div class="pic"><img data-par=".05" src="assets/frank-lg.jpg" alt="Frank Brown"></div>
+    <div class="ltxt">
+     <span class="tag">Construction Law</span>
+     <h3>Frank Brown</h3>
+     <p class="role">Practice Lead, Construction</p>
+     <p class="desc">For builders, subcontractors and suppliers.</p>
+     <a class="lnk" href="#construction"><span class="roll"><span>Go to Construction Law</span><span>Go to Construction Law</span></span><span class="ar"></span></a>
+    </div>
+   </article>
+   <article class="lead emp" data-r style="--d:.12s">
+    <div class="pic"><img data-par=".05" src="assets/lisa-lg.webp" alt="Lisa Carey"></div>
+    <div class="ltxt">
+     <span class="tag">Employment Law</span>
+     <h3>Lisa Carey</h3>
+     <p class="role">Practice Lead, Employment</p>
+     <p class="desc">For employers.</p>
+     <a class="lnk" href="#employment"><span class="roll"><span>Go to Employment Law</span><span>Go to Employment Law</span></span><span class="ar"></span></a>
+    </div>
+   </article>
+  </div>
+ </section>
+
+ <section class="tools" id="tools">
+  <div class="wrap tg">
+   <div>
+    <div class="eb" data-r>Free tools</div>
+    <h2 data-r style="--d:.08s">Start here if you are not ready to call.</h2>
+    <ul class="tl">
+     <li data-r><a href="#contact"><span class="n">01</span><span><b>Payment claim checker</b><small>Check a claim before you send it</small></span><span class="ar"></span></a></li>
+     <li data-r style="--d:.08s"><a href="#contact"><span class="n">02</span><span><b>Free payment recovery assessment</b><small>Owed money on a job.</small></span><span class="ar"></span></a></li>
+     <li data-r style="--d:.16s"><a href="#contact"><span class="n">03</span><span><b>Free assessment</b><small>Employment matters.</small></span><span class="ar"></span></a></li>
+    </ul>
+   </div>
+   <aside class="call" id="contact" data-r style="--d:.1s">
+    <span class="k">Or Call Us</span>
+    <a class="ph" href="tel:0290219699"><span class="roll"><span>02 9021 9699</span><span>02 9021 9699</span></span></a>
+    <div class="c2">
+     <a class="btn" href="#construction"><span class="roll"><span>Construction Enquiry</span><span>Construction Enquiry</span></span><span class="ar"></span></a>
+     <a class="btn alt" href="#employment"><span class="roll"><span>Employment Enquiry</span><span>Employment Enquiry</span></span><span class="ar"></span></a>
+    </div>
+    <p class="off">Offices in Chullora NSW and Salisbury QLD, with national coverage.</p>
+   </aside>
+  </div>
+ </section>
+
 </main>
 
-<footer class="foot" id="people">
+<footer class="foot" id="foot">
  <div class="ftop">
   <div class="fl">
    <h3 data-r>Construction Law and Employment Law, from one firm.</h3>
@@ -289,13 +430,13 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,3.2vw,54px);line-height:1.2;col
   <div class="fr">
    <div class="cols">
     <div data-r><h4>Practice</h4><ul><li><a href="#construction">Construction Law</a></li><li><a href="#employment">Employment Law</a></li></ul></div>
-    <div data-r style="--d:.08s"><h4>Firm</h4><ul><li><a href="#about">About</a></li><li><a href="#people">Our People</a></li><li><a href="#insights">Insights</a></li><li><a href="#people">Contact</a></li></ul></div>
-    <div data-r style="--d:.16s"><h4>Free Tools</h4><ul><li><a href="#construction">Payment Claim Checker</a></li><li><a href="#construction">Payment Recovery Assessment</a></li><li><a href="#employment">Free Assessment</a></li><li><a href="#people">Contact</a></li></ul></div>
+    <div data-r style="--d:.08s"><h4>Firm</h4><ul><li><a href="#about">About</a></li><li><a href="#people">Our People</a></li><li><a href="#tools">Insights</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div data-r style="--d:.16s"><h4>Free Tools</h4><ul><li><a href="#tools">Payment Claim Checker</a></li><li><a href="#tools">Payment Recovery Assessment</a></li><li><a href="#tools">Free Assessment</a></li><li><a href="#contact">Contact</a></li></ul></div>
    </div>
-   <div class="social" data-r style="--d:.2s"><h4>Connect with Us</h4><div><a href="#people" aria-label="LinkedIn"><img src="assets/linkedin.svg" alt=""></a><a href="#people" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a></div></div>
+   <div class="social" data-r style="--d:.2s"><h4>Connect with Us</h4><div><a href="#contact" aria-label="LinkedIn"><img src="assets/linkedin.svg" alt=""></a><a href="#contact" aria-label="Instagram"><img src="assets/instagram.svg" alt=""></a></div></div>
   </div>
  </div>
- <div class="fbot"><div>© 2026 CTI Lawyers Pty Ltd. All rights reserved.</div><div><span><a href="#top">Privacy Policy</a><a href="#top">Terms of Use</a></span><a href="#top">Terms of Use</a></div></div>
+ <div class="fbot"><div>© 2026 CTI Lawyers Pty Ltd. All rights reserved.</div><div><span><a href="#top">Privacy Policy</a><a href="#top">Terms of Use</a></span><a href="#top">Back to top</a></div></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -305,11 +446,11 @@ h1{margin:0;font-weight:500;font-size:clamp(34px,3.2vw,54px);line-height:1.2;col
 const L=(o,i,f)=>({o,i,f});
 const C=[
  ['Security of Payment',20,[L('13.75% 17.5%','-3.45% -3.85%','i-payment')]],
- ['Constructions Contracts & Disputes',20,[L('13.75% 17.5%','-3.45% -3.85%','i-contract'),L('46.25% 27.5% 25% 27.5%','-8.7% -5.56%','i-contract-scales')]],
- ['Adjudication (NCAT / Court)',20,[L('13.75%','-3.45%','i-scales')]],
+ ['Construction Contracts & Disputes',20,[L('13.75% 17.5%','-3.45% -3.85%','i-contract'),L('46.25% 27.5% 25% 27.5%','-8.7% -5.56%','i-contract-scales')]],
+ ['Adjudication',20,[L('13.75%','-3.45%','i-scales')]],
  ['Debt Recovery',20,[L('14.5% 15% 15% 25.25%','-3.55% -4.18%','i-return'),L('34%','-7.81%','i-coin')]],
- ['Building Defect',20,[L('13.75%','-3.45%','i-house')]],
- ['Contracts Reviews & Drafting',20,[L('13.75% 33.75% 13.75% 13.75%','-3.45% -4.76%','i-doc'),L('38.75% 13.75% 18.75% 45%','-5.88% -6.06%','i-pen')]]
+ ['Building Defects',20,[L('13.75%','-3.45%','i-house')]],
+ ['Contract Review & Drafting',20,[L('13.75% 33.75% 13.75% 13.75%','-3.45% -4.76%','i-doc'),L('38.75% 13.75% 18.75% 45%','-5.88% -6.06%','i-pen')]]
 ];
 const E=[
  ['Termination and Performance Management',14.5,[L('12.5% 41.67% 12.5% 12.5%','-4.14% -6.77%','e-employee'),L('66.67% 12.49% 14.58% 58.34%','-16.55% -10.64%','e-check')]],
@@ -321,22 +462,16 @@ const E=[
  ['Workplace Investigations',14.5,[L('12.5% 25.01% 12.5% 16.66%','-3.68% -4.73%','e-doc2'),L('45.83% 12.49% 12.5% 45.84%','-6.62%','e-mag')]]
 ];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const row=([t,s,ls],n)=>`<li style="--i:${n}"><span class="ic"><span style="width:${s}px;height:${s}px">${ls.map(l=>`<span style="inset:${l.o}"><span style="inset:${l.i}"><img src="assets/${l.f}.svg" alt=""></span></span>`).join('')}</span></span>${esc(t)}</li>`;
+const row=([t,s,ls],n)=>`<li style="--i:${n}"><span class="ic"><span style="width:${s}px;height:${s}px">${ls.map(l=>`<span style="inset:${l.o}"><span style="inset:${l.i}"><img src="assets/${l.f}.svg" alt=""></span></span>`).join('')}</span></span><span class="t">${esc(t)}</span></li>`;
 document.getElementById('svcC').innerHTML=C.map(row).join('');
 document.getElementById('svcE').innerHTML=E.map(row).join('');
 
-/* logo marquee: same row twice for a seamless loop */
-const logos=Array(4).fill('<img src="assets/neca-word.webp" alt="NECA">').join('');
-document.getElementById('track').innerHTML=logos+logos;
-
-/* statement: split into words for the scroll-linked colour reveal */
-const W=document.getElementById('words');
-W.innerHTML=W.textContent.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span> `).join('');
-const ws=[...W.children];
+/* word-by-word reveal blocks (statement + about heading) */
+const WB=[...document.querySelectorAll('.words')].map(W=>{W.innerHTML=W.textContent.trim().split(/\s+/).map(w=>`<span>${esc(w)}</span> `).join('');return {W,ws:[...W.children]}});
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const hdr=document.getElementById('hdr'),frame=document.getElementById('frame'),hin=document.getElementById('hin'),crane=document.getElementById('crane'),stmt=crane.parentElement;
-const bgs=[...document.querySelectorAll('.card .bg')],speed=[.07,.12];
+const pars=[...document.querySelectorAll('[data-par]')];
 const onScroll=()=>{
  const y=scrollY,vh=innerHeight;
  const vw=document.documentElement.clientWidth,tgt=vw>800?Math.min(1080,vw-32):vw-24;
@@ -348,13 +483,10 @@ const onScroll=()=>{
  frame.style.transform=`translate3d(0,${-y*.3}px,0)`;
  hin.style.filter=`blur(${p*14}px)`;hin.style.opacity=Math.max(0,1-p*1.3);
  /* statement: words light up as the block passes the middle of the screen */
- const r=W.getBoundingClientRect();
- const q=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));
- const n=Math.round(q*ws.length);
- ws.forEach((s,i)=>s.classList.toggle('on',i<n));
+ WB.forEach(({W,ws})=>{const r=W.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;const q=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.35)));const n=Math.round(q*ws.length);ws.forEach((s,i)=>s.classList.toggle('on',i<n))});
  crane.style.transform=`translateY(${(stmt.getBoundingClientRect().top/vh)*-60}px)`;
  /* practice cards: the photo slides inside its card at a different pace per column */
- bgs.forEach((b,i)=>{const cr=b.parentElement.getBoundingClientRect();const c=Math.max(-1,Math.min(1,(cr.top+cr.height/2-vh/2)/vh));b.style.translate=`0 ${-c*speed[i]*cr.height}px`});
+ pars.forEach(b=>{const cr=b.parentElement.getBoundingClientRect();if(cr.bottom<-200||cr.top>vh+200)return;const c=Math.max(-1,Math.min(1,(cr.top+cr.height/2-vh/2)/vh));b.style.translate=`0 ${-c*(+b.dataset.par)*cr.height}px`});
 };
 let ticking=false;
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;onScroll()})}},{passive:true});
@@ -373,8 +505,15 @@ if(!reduce&&typeof Lenis==='function'){
  });
 }
 
+/* type ticker: drifts on its own, speeds up (and reverses) with scroll */
+const tick=document.getElementById('tick');
+const set1=['Construction Law','Employment Law','One firm'].map(t=>`<span>${t}<i></i></span>`).join('');
+tick.innerHTML=set1+set1+set1+set1;
+if(!reduce){let tx=0,last=scrollY,vel=0;const half=()=>tick.scrollWidth/2;
+ const loop=()=>{const y=scrollY;vel+=((y-last)-vel)*.12;last=y;const h=half();tx-=.55+vel*.28;if(tx<=-h)tx+=h;if(tx>0)tx-=h;tick.style.transform=`translate3d(${tx.toFixed(2)}px,0,0)`;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
 /* reveal on enter */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');if(e.target.classList.contains('card'))setTimeout(()=>e.target.classList.add('done'),1800);io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('[data-r],.card').forEach(el=>io.observe(el));
 
 /* mobile menu */
