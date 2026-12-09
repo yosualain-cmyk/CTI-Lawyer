@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="15.5" height="15.5" viewBox="0 0 15.5 15.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="scales">
+<path id="Vector" d="M7.75 0.5V15M4.25 15H11.25M2.75 3.75H12.75" stroke-linecap="round" stroke-linejoin="round" stroke="#0F2E52"/>
+<g id="left-pan">
+<path id="Vector_2" d="M5 9.25C5 12.25 0.5 12.25 0.5 9.25L2.75 3.75L5 9.25ZM0.5 9.25H5" stroke-linecap="round" stroke-linejoin="round" stroke="#0F2E52"/>
+</g>
+<g id="right-pan">
+<path id="Vector_3" d="M15 9.25C15 12.25 10.5 12.25 10.5 9.25L12.75 3.75L15 9.25ZM10.5 9.25H15" stroke-linecap="round" stroke-linejoin="round" stroke="#0F2E52"/>
+</g>
+</g>
+</svg>
