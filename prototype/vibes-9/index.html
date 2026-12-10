@@ -60,6 +60,10 @@ img{display:block}
 .btn.round .av i{position:absolute;left:34px;top:18px;width:10px;height:10px;border-radius:50%;border:.5px solid #f4f3ea}
 .btn .av img,.btn:hover .av img{width:20px;height:20px;object-fit:cover;background:#eaeaea;transform:none}
 .btn:hover{filter:brightness(calc(1.25 - .32*var(--p,0)))}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);transition:background .4s var(--ease),color .4s var(--ease)}
+.btn.ghost:hover{filter:none;background:var(--navy);color:#fff}
+.bar .btn.ghost,.call .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+.bar .btn.ghost:hover,.call .btn.ghost:hover{background:#fff;color:var(--navy)}
 .ar{display:inline-block;flex:none;width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M7.875 11.375L12.25 7L7.875 2.625M12.25 7H1.75' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M7.875 11.375L12.25 7L7.875 2.625M12.25 7H1.75' stroke='%23000' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .45s var(--ease)}
 a:hover>.ar,.btn:hover .ar{transform:translateX(3px)}
 .btn img{width:14px;height:14px;transition:transform .45s var(--ease)}
@@ -171,19 +175,16 @@ main>section:not(.hero){position:relative;z-index:1}
 .lead:last-child{border-bottom:1px solid #cdd4de}
 .lead::before{content:"";position:absolute;inset:0 -18px;z-index:-1;background:rgba(113,159,216,.1);opacity:0;transition:opacity .45s var(--ease2)}
 .lead:hover::before{opacity:1}
-.ll{grid-column:1/4;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.lm{grid-column:4/9}
-.lr{grid-column:9/13;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.ll{grid-column:1/4;grid-row:1;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.lm{grid-column:4/9;grid-row:1}
+.lr{grid-column:9/13;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
 .ll .pic{width:100%;aspect-ratio:1/1}
 .lm h3{transition:translate .5s var(--ease2)}
 .lead:hover .lm h3{translate:6px 0}
 .rn{font-size:var(--s);color:#6b778a}
-.pic{position:relative;isolation:isolate;aspect-ratio:1/1.1;overflow:hidden;background:#d4e0f1}
-.lead.emp .pic{background:var(--navy)}
+.pic{position:relative;isolation:isolate;aspect-ratio:1/1.1;overflow:hidden;background:#fff}
 .pic img{position:absolute;inset:-7% 0;width:100%;height:114%;object-fit:cover;object-position:50% 18%;will-change:translate;transition:scale 1.2s var(--ease)}
 .lead:hover .pic img{scale:1.05}
-.lead.con .pic img{mix-blend-mode:multiply}
-.lead.emp .pic img{mix-blend-mode:lighten}
 .tag{display:inline-block;height:24px;line-height:22px;padding:0 12px;font-size:var(--s);font-weight:500;border:1px solid var(--navy);color:var(--navy);background:none}
 .lead.emp .tag{border-color:#3f6fb0;color:#3f6fb0}
 .lead h3{margin:0 0 6px;font-weight:500;font-size:var(--h2);line-height:1.1;letter-spacing:-.01em}
@@ -275,7 +276,7 @@ main>section:not(.hero){position:relative;z-index:1}
  :root{--m:18px}
  .stmt>.eyebrow,.stmt>.words{grid-column:1/-1}
  .lead{row-gap:24px}
- .ll,.lm,.lr{grid-column:1/-1}
+ .ll,.lm,.lr{grid-column:1/-1;grid-row:auto}
  .ll .pic{max-width:240px}
  .cards>.card:nth-child(n){grid-column:1/-1}
  .cards{row-gap:16px}
@@ -323,7 +324,7 @@ main>section:not(.hero){position:relative;z-index:1}
   </div>
   <div class="ctas">
    <a class="btn" href="#construction"><span class="roll"><span>Construction Enquiry</span><span>Construction Enquiry</span></span><span class="ar"></span></a>
-   <a class="btn" href="#employment"><span class="roll"><span>Employment Enquiry</span><span>Employment Enquiry</span></span><span class="ar"></span></a>
+   <a class="btn ghost" href="#employment"><span class="roll"><span>Employment Enquiry</span><span>Employment Enquiry</span></span><span class="ar"></span></a>
   </div>
   <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="#fff"><path d="M0 1h26M0 7h26M0 13h26"/></svg></button>
  </div>
@@ -392,7 +393,7 @@ main>section:not(.hero){position:relative;z-index:1}
    <p class="b b2" data-r style="--d:.14s">We work with builders, subcontractors, suppliers and employers from offices in Chullora NSW and Salisbury QLD, with national coverage.</p>
    <div class="acts" data-r style="--d:.2s">
     <a class="btn" href="#about"><span class="roll"><span>About Us</span><span>About Us</span></span><span class="ar"></span></a>
-    <a class="btn" href="#people"><span class="roll"><span>Our People</span><span>Our People</span></span><span class="ar"></span></a>
+    <a class="btn ghost" href="#people"><span class="roll"><span>Our People</span><span>Our People</span></span><span class="ar"></span></a>
    </div>
   </div>
  </section>
@@ -400,12 +401,12 @@ main>section:not(.hero){position:relative;z-index:1}
  <section class="people" id="people" aria-label="Practice leads">
   <div class="wrap pg">
    <article class="lead con" data-r>
-    <div class="ll"><span class="tag">Construction Law</span><div class="pic"><img data-par=".05" src="assets/frank-lg.jpg" alt="Frank Brown"></div></div>
+    <div class="ll"><span class="tag">Construction Law</span><div class="pic"><img data-par=".05" src="assets/frank-bw.jpg" alt="Frank Brown"></div></div>
     <div class="lm"><h3>Frank Brown</h3><p class="role">Practice Lead, Construction</p></div>
     <div class="lr"><span class="rn">01</span><p class="desc">For builders, subcontractors and suppliers.</p><a class="btn" href="#construction"><span class="roll"><span>Go to Construction Law</span><span>Go to Construction Law</span></span><span class="ar"></span></a></div>
    </article>
    <article class="lead emp" data-r style="--d:.12s">
-    <div class="ll"><span class="tag">Employment Law</span><div class="pic"><img data-par=".05" src="assets/lisa-lg.webp" alt="Lisa Carey"></div></div>
+    <div class="ll"><span class="tag">Employment Law</span><div class="pic"><img data-par=".05" src="assets/lisa-bw.jpg" alt="Lisa Carey"></div></div>
     <div class="lm"><h3>Lisa Carey</h3><p class="role">Practice Lead, Employment</p></div>
     <div class="lr"><span class="rn">02</span><p class="desc">For employers.</p><a class="btn" href="#employment"><span class="roll"><span>Go to Employment Law</span><span>Go to Employment Law</span></span><span class="ar"></span></a></div>
    </article>
@@ -428,7 +429,7 @@ main>section:not(.hero){position:relative;z-index:1}
     <a class="ph" href="tel:0290219699"><span class="roll"><span>02 9021 9699</span><span>02 9021 9699</span></span></a>
     <div class="c2">
      <a class="btn inv" href="#construction"><span class="roll"><span>Construction Enquiry</span><span>Construction Enquiry</span></span><span class="ar"></span></a>
-     <a class="btn inv" href="#employment"><span class="roll"><span>Employment Enquiry</span><span>Employment Enquiry</span></span><span class="ar"></span></a>
+     <a class="btn ghost" href="#employment"><span class="roll"><span>Employment Enquiry</span><span>Employment Enquiry</span></span><span class="ar"></span></a>
     </div>
     <p class="off">Offices in Chullora NSW and Salisbury QLD, with national coverage.</p>
    </aside>
